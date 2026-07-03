@@ -1,1 +1,822 @@
+<title>Couvr.eure 27 — Artisan Couvreur en Eure</title>
+<meta name="description" content="Couvr.eure 27 — Artisan couvreur en Eure depuis plus de 20 ans. Couverture, charpente, isolation, zinguerie. Devis gratuit.">
+<style>
+:root {
+  --white: #FFFFFF;
+  --off: #F5F3F0;
+  --bg: #FFFFFF;
+  --black: #0F0F0F;
+  --charcoal: #2A2725;
+  --body: #8A8480;
+  --border: #E8E4DF;
+  --bronze: #C17F4E;
+  --bronze-dark: #A66B3D;
+  --bronze-glow: rgba(193,127,78,.10);
+  --glass: rgba(255,255,255,.72);
+  --glass-border: rgba(255,255,255,.25);
+  --shadow-s: 0 1px 3px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.03);
+  --shadow-m: 0 4px 16px rgba(0,0,0,.06), 0 12px 40px rgba(0,0,0,.04);
+  --shadow-l: 0 8px 30px rgba(0,0,0,.08), 0 20px 60px rgba(0,0,0,.05);
+  --r: 20px;
+  --r-s: 12px;
+  --serif: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
 
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--body);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+
+.w{max-width:1280px;margin:0 auto;padding:0 40px}
+@media(max-width:768px){.w{padding:0 20px}}
+
+/* ═══════════ NAV ═══════════ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:16px 0;
+  transition:all .4s cubic-bezier(.16,1,.3,1);
+}
+.nav.scrolled{
+  background:var(--glass);
+  backdrop-filter:blur(24px) saturate(1.4);
+  -webkit-backdrop-filter:blur(24px) saturate(1.4);
+  border-bottom:1px solid var(--glass-border);
+  padding:10px 0;
+}
+.nav .w{display:flex;align-items:center;justify-content:space-between}
+.nav-brand{display:flex;align-items:center;gap:12px}
+.nav-mark{
+  width:40px;height:40px;
+  background:var(--bronze);border-radius:var(--r-s);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .3s;
+}
+.nav-mark:hover{transform:rotate(-5deg) scale(1.05)}
+.nav-mark svg{width:22px;height:22px}
+.nav-name{
+  font-family:var(--serif);font-size:1.2rem;
+  color:var(--white);letter-spacing:-.02em;
+  font-weight:400;
+}
+.nav.scrolled .nav-name{color:var(--charcoal)}
+.nav-name b{font-weight:700}
+.nav-name i{font-style:normal;color:var(--bronze)}
+.nav-menu{display:flex;align-items:center;gap:36px;list-style:none}
+.nav-menu a{
+  font-size:.82rem;font-weight:500;letter-spacing:.02em;
+  color:rgba(255,255,255,.7);transition:color .2s;
+}
+.nav.scrolled .nav-menu a{color:var(--body)}
+.nav-menu a:hover{color:var(--white)}
+.nav.scrolled .nav-menu a:hover{color:var(--charcoal)}
+.nav-cta{
+  padding:10px 24px;background:var(--bronze);
+  color:var(--white)!important;font-weight:600;
+  border-radius:50px;font-size:.82rem;
+  transition:all .3s;letter-spacing:.02em;
+}
+.nav-cta:hover{background:var(--bronze-dark);transform:translateY(-1px);box-shadow:0 8px 24px rgba(193,127,78,.25)}
+.burger{display:none;background:none;border:none;padding:4px;flex-direction:column;gap:5px}
+.burger span{display:block;width:22px;height:1.5px;background:var(--white);transition:.3s}
+.nav.scrolled .burger span{background:var(--charcoal)}
+
+/* ═══════════ HERO ═══════════ */
+.hero{
+  position:relative;min-height:100vh;min-height:100svh;
+  display:flex;align-items:flex-end;
+  padding-bottom:80px;overflow:hidden;
+  background:var(--black);
+}
+.hero-media{
+  position:absolute;inset:0;
+}
+.hero-media img{
+  width:100%;height:100%;object-fit:cover;
+  opacity:.55;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(15,15,15,.3) 0%,rgba(15,15,15,.1) 40%,rgba(15,15,15,.7) 100%);
+}
+.hero .w{position:relative;z-index:2;width:100%}
+.hero-content{max-width:800px}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 20px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:50px;
+  font-size:.72rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.12em;
+  color:rgba(255,255,255,.7);
+  margin-bottom:32px;
+}
+.hero-tag::before{
+  content:'';width:6px;height:6px;
+  background:var(--bronze);border-radius:50%;
+}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(2.8rem,6.5vw,5.5rem);
+  line-height:1.02;letter-spacing:-.04em;
+  color:var(--white);font-weight:400;
+  text-wrap:balance;margin-bottom:28px;
+}
+.hero h1 strong{font-weight:700}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg,var(--bronze),#D4986A);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:1.05rem;line-height:1.8;
+  color:rgba(255,255,255,.6);
+  max-width:520px;margin-bottom:40px;
+}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:16px 36px;font-weight:600;font-size:.88rem;
+  border:none;border-radius:50px;
+  transition:all .3s cubic-bezier(.16,1,.3,1);
+  letter-spacing:.02em;
+}
+.btn-accent{background:var(--bronze);color:var(--white)}
+.btn-accent:hover{background:var(--bronze-dark);transform:translateY(-2px);box-shadow:0 12px 32px rgba(193,127,78,.3)}
+.btn-glass{
+  background:rgba(255,255,255,.08);color:var(--white);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.15);
+}
+.btn-glass:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+.btn svg{width:18px;height:18px}
+
+.hero-stats{
+  position:absolute;bottom:80px;right:40px;z-index:3;
+  display:flex;gap:12px;
+}
+.h-stat{
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(20px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r);
+  padding:24px 28px;min-width:140px;
+  text-align:center;color:var(--white);
+  transition:transform .3s,background .3s;
+}
+.h-stat:hover{transform:translateY(-4px);background:rgba(255,255,255,.12)}
+.h-stat strong{
+  display:block;font-family:var(--serif);
+  font-size:2.2rem;letter-spacing:-.03em;
+  color:var(--bronze);line-height:1;margin-bottom:4px;
+  font-variant-numeric:tabular-nums;
+}
+.h-stat span{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;opacity:.6;font-weight:500}
+
+/* ═══════════ SECTIONS ═══════════ */
+.sec{padding:140px 0}
+@media(max-width:768px){.sec{padding:80px 0}}
+.sec-tag{
+  font-size:.7rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.15em;
+  color:var(--bronze);margin-bottom:16px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-tag::before{content:'';width:24px;height:1px;background:var(--bronze)}
+.sec-h{
+  font-family:var(--serif);
+  font-size:clamp(1.8rem,3.5vw,3rem);
+  color:var(--charcoal);letter-spacing:-.03em;
+  line-height:1.1;text-wrap:balance;
+  margin-bottom:16px;font-weight:400;
+}
+.sec-h b{font-weight:700}
+.sec-p{font-size:.95rem;color:var(--body);max-width:480px;line-height:1.8}
+.sec-head{margin-bottom:64px}
+.sec-head--c{text-align:center}
+.sec-head--c .sec-tag{justify-content:center}
+.sec-head--c .sec-tag::before{display:none}
+.sec-head--c .sec-p{margin:0 auto}
+
+/* ═══════════ SERVICES ═══════════ */
+.svc-bg{background:var(--off)}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc-card{
+  background:var(--white);
+  border-radius:var(--r);
+  overflow:hidden;
+  box-shadow:var(--shadow-s);
+  transition:all .4s cubic-bezier(.16,1,.3,1);
+  border:1px solid var(--border);
+}
+.svc-card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow-l);
+  border-color:transparent;
+}
+.svc-card-img{
+  height:180px;overflow:hidden;position:relative;
+}
+.svc-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.svc-card:hover .svc-card-img img{transform:scale(1.06)}
+.svc-card-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 50%,rgba(15,15,15,.3));
+}
+.svc-body{padding:28px 24px}
+.svc-icon{
+  width:44px;height:44px;
+  background:var(--bronze-glow);
+  border-radius:var(--r-s);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;
+}
+.svc-icon svg{width:22px;height:22px;stroke:var(--bronze);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.svc-card h3{
+  font-family:var(--serif);font-size:1.05rem;
+  color:var(--charcoal);margin-bottom:8px;
+  letter-spacing:-.01em;font-weight:600;
+}
+.svc-card p{font-size:.84rem;line-height:1.65;color:var(--body)}
+
+.svc-extra{
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;
+  justify-content:center;
+}
+.svc-pill{
+  padding:10px 22px;background:var(--white);
+  border:1px solid var(--border);border-radius:50px;
+  font-size:.8rem;font-weight:500;color:var(--charcoal);
+  transition:all .25s;
+}
+.svc-pill:hover{border-color:var(--bronze);color:var(--bronze);background:var(--bronze-glow)}
+
+/* ═══════════ TRUST ═══════════ */
+.trust{background:var(--black);padding:120px 0;color:var(--white)}
+.trust .sec-h{color:var(--white)}
+.trust .sec-p{color:rgba(255,255,255,.45)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.trust-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--r);
+  padding:36px 28px;text-align:center;
+  transition:all .3s;
+}
+.trust-card:hover{
+  background:rgba(255,255,255,.07);
+  border-color:rgba(255,255,255,.1);
+  transform:translateY(-3px);
+}
+.trust-card-icon{
+  width:56px;height:56px;margin:0 auto 20px;
+  background:rgba(193,127,78,.12);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.trust-card-icon svg{width:26px;height:26px;stroke:var(--bronze);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.trust-card h3{
+  font-family:var(--serif);font-size:.95rem;
+  margin-bottom:10px;font-weight:600;
+}
+.trust-card p{font-size:.8rem;color:rgba(255,255,255,.4);line-height:1.65}
+
+/* ═══════════ GALLERY ═══════════ */
+.gal-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:360px 360px;
+  gap:16px;
+}
+.gal-item{
+  position:relative;overflow:hidden;
+  border-radius:var(--r);
+}
+.gal-item:nth-child(1){grid-column:1/8;grid-row:1/2}
+.gal-item:nth-child(2){grid-column:8/13;grid-row:1/2}
+.gal-item:nth-child(3){grid-column:1/5;grid-row:2/3}
+.gal-item:nth-child(4){grid-column:5/13;grid-row:2/3}
+.gal-item img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .7s cubic-bezier(.16,1,.3,1);
+}
+.gal-item:hover img{transform:scale(1.04)}
+.gal-cap{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:32px;
+  background:linear-gradient(transparent,rgba(15,15,15,.75));
+  color:var(--white);
+  opacity:0;transform:translateY(8px);
+  transition:all .4s;
+}
+.gal-item:hover .gal-cap{opacity:1;transform:translateY(0)}
+.gal-cap h3{font-family:var(--serif);font-size:1.1rem;margin-bottom:4px;font-weight:600}
+.gal-cap p{font-size:.78rem;opacity:.65}
+
+/* ═══════════ PHOTOS ═══════════ */
+.ph-bg{background:var(--off)}
+.ph-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:320px 320px;
+  gap:16px;
+}
+.ph-grid .phi:first-child{grid-row:span 2}
+.phi{
+  position:relative;overflow:hidden;
+  border-radius:var(--r);
+}
+.phi img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s cubic-bezier(.16,1,.3,1);
+}
+.phi:hover img{transform:scale(1.04)}
+.phi-label{
+  position:absolute;bottom:16px;left:16px;
+  background:var(--glass);
+  backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border);
+  padding:6px 16px;border-radius:50px;
+  font-size:.72rem;font-weight:600;
+  color:var(--charcoal);letter-spacing:.04em;
+  text-transform:uppercase;
+}
+
+/* ═══════════ CTA ═══════════ */
+.cta-sec{
+  background:var(--charcoal);
+  padding:100px 0;text-align:center;
+  color:var(--white);position:relative;
+  overflow:hidden;
+}
+.cta-sec::before{
+  content:'';position:absolute;
+  top:-50%;left:-20%;width:140%;height:200%;
+  background:radial-gradient(ellipse at 50% 0%,rgba(193,127,78,.12) 0%,transparent 60%);
+  pointer-events:none;
+}
+.cta-sec .w{position:relative;z-index:2}
+.cta-sec h2{
+  font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.6rem);
+  letter-spacing:-.02em;margin-bottom:12px;font-weight:400;
+}
+.cta-sec h2 b{font-weight:700}
+.cta-sec p{font-size:.95rem;color:rgba(255,255,255,.5);margin-bottom:36px;max-width:440px;margin-left:auto;margin-right:auto}
+.btn-light{background:var(--white);color:var(--charcoal)}
+.btn-light:hover{background:var(--off);transform:translateY(-2px);box-shadow:var(--shadow-l)}
+
+/* ═══════════ CONTACT/DEVIS ═══════════ */
+.contact-layout{
+  display:grid;grid-template-columns:.8fr 1.2fr;
+  gap:80px;align-items:start;
+}
+.contact-info h3{
+  font-family:var(--serif);font-size:1rem;
+  color:var(--charcoal);margin:32px 0 20px;
+  font-weight:600;
+}
+.c-line{display:flex;align-items:flex-start;gap:16px;margin-bottom:20px}
+.c-line-ico{
+  flex-shrink:0;width:40px;height:40px;
+  background:var(--off);border:1px solid var(--border);
+  border-radius:var(--r-s);
+  display:flex;align-items:center;justify-content:center;
+}
+.c-line-ico svg{width:18px;height:18px;stroke:var(--bronze);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.c-line p{font-size:.9rem;color:var(--body);line-height:1.65}
+.c-line a{color:var(--charcoal);font-weight:500;transition:color .2s}
+.c-line a:hover{color:var(--bronze)}
+
+.form-box{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:48px;
+  box-shadow:var(--shadow-m);
+}
+.form-box h3{
+  font-family:var(--serif);font-size:1.3rem;
+  color:var(--charcoal);margin-bottom:6px;font-weight:600;
+}
+.form-box>p{font-size:.84rem;color:var(--body);margin-bottom:32px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f-group{margin-bottom:18px}
+.f-group label{
+  display:block;font-size:.72rem;font-weight:600;
+  color:var(--charcoal);margin-bottom:6px;
+  letter-spacing:.06em;text-transform:uppercase;
+}
+.f-group input,.f-group select,.f-group textarea{
+  width:100%;padding:13px 18px;
+  border:1px solid var(--border);
+  border-radius:var(--r-s);
+  background:var(--off);color:var(--charcoal);
+  font-family:inherit;font-size:.88rem;
+  transition:all .25s;
+}
+.f-group input::placeholder,.f-group textarea::placeholder{color:#B5B0AA}
+.f-group input:focus,.f-group select:focus,.f-group textarea:focus{
+  outline:none;border-color:var(--bronze);
+  background:var(--white);
+  box-shadow:0 0 0 4px var(--bronze-glow);
+}
+.form-box .btn{width:100%;justify-content:center;margin-top:8px;padding:16px}
+
+/* ═══════════ FOOTER ═══════════ */
+.foot{background:var(--black);color:rgba(255,255,255,.35);padding:48px 0}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.foot p{font-size:.76rem}
+.foot-links{display:flex;gap:24px;list-style:none}
+.foot-links a{font-size:.76rem;color:rgba(255,255,255,.35);transition:color .2s}
+.foot-links a:hover{color:var(--bronze)}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media(max-width:1024px){
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .trust-grid{grid-template-columns:1fr 1fr}
+  .gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gal-item:nth-child(1),.gal-item:nth-child(2),.gal-item:nth-child(3),.gal-item:nth-child(4){grid-column:auto;grid-row:auto}
+  .gal-item img{height:300px}
+  .hero-stats{position:static;margin-top:40px;justify-content:flex-start}
+  .hero{align-items:center;padding-bottom:0;padding-top:120px;min-height:auto}
+  .hero .w{padding-bottom:80px}
+}
+@media(max-width:768px){
+  .nav-menu{display:none}
+  .burger{display:flex}
+  .nav-menu.open{
+    display:flex;flex-direction:column;
+    position:absolute;top:68px;left:16px;right:16px;
+    background:var(--glass);
+    backdrop-filter:blur(24px);
+    border:1px solid var(--glass-border);
+    border-radius:var(--r);
+    padding:24px;gap:16px;
+    box-shadow:var(--shadow-l);
+  }
+  .nav-menu.open a{color:var(--charcoal)!important}
+  .svc-grid{grid-template-columns:1fr}
+  .trust-grid{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .gal-item img{height:260px}
+  .ph-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .ph-grid .phi:first-child{grid-row:auto}
+  .contact-layout{grid-template-columns:1fr;gap:48px}
+  .f-row{grid-template-columns:1fr}
+  .form-box{padding:28px}
+  .foot-inner{flex-direction:column;text-align:center}
+  .hero-stats{flex-direction:column;gap:10px;align-items:stretch}
+  .h-stat{display:flex;align-items:center;gap:12px;text-align:left;padding:16px 20px}
+  .h-stat strong{font-size:1.6rem}
+}
+
+/* ═══════════ REVEAL ═══════════ */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.rv.v{opacity:1;transform:none}
+.rv-d1{transition-delay:.1s}
+.rv-d2{transition-delay:.2s}
+.rv-d3{transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .gal-item img,.phi img,.svc-card-img img{transition:none}
+}
+</style>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="w">
+    <a href="#" class="nav-brand">
+      <div class="nav-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+      </div>
+      <span class="nav-name"><b>Couvr</b><i>.eure 27</i></span>
+    </a>
+    <ul class="nav-menu" id="nm">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#realisations">R&eacute;alisations</a></li>
+      <li><a href="#photos">Photos</a></li>
+      <li><a href="#confiance">Garanties</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#devis" class="nav-cta">Demander un devis</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-media">
+    <img src="https://images.unsplash.com/photo-1635424710928-0544e8512eae?w=1800&q=85" alt="Couvreur professionnel travaillant sur un toit">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="w">
+    <div class="hero-content">
+      <div class="hero-tag">Artisan couvreur certifi&eacute; &middot; Eure (27)</div>
+      <h1><strong>Prot&eacute;ger</strong> votre maison, c&rsquo;est <em>notre m&eacute;tier</em></h1>
+      <p class="hero-sub">Laisn&eacute; Thomas et son &eacute;quipe vous accompagnent depuis plus de 20&nbsp;ans dans vos projets de couverture, charpente, isolation et zinguerie.</p>
+      <div class="hero-actions">
+        <a href="#devis" class="btn btn-accent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+          Devis gratuit
+        </a>
+        <a href="tel:0640669015" class="btn btn-glass">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          06 40 66 90 15
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="h-stat"><strong>20+</strong><span>Ans d&rsquo;exp&eacute;rience</span></div>
+    <div class="h-stat"><strong>500+</strong><span>Chantiers r&eacute;alis&eacute;s</span></div>
+    <div class="h-stat"><strong>100%</strong><span>Clients satisfaits</span></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec svc-bg" id="services">
+  <div class="w">
+    <div class="sec-head sec-head--c rv">
+      <div class="sec-tag">Nos services</div>
+      <h2 class="sec-h">Des solutions <b>sur mesure</b> pour chaque projet</h2>
+      <p class="sec-p">Travaux de r&eacute;novation ou construction neuve, nous vous conseillons et vous accompagnons de A &agrave; Z.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card rv">
+        <div class="svc-card-img"><img src="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?w=600&q=80" alt="Toiture en ardoise"></div>
+        <div class="svc-body">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
+          <h3>Couverture &amp; R&eacute;novation</h3>
+          <p>Tuiles de pays, ardoises naturelles, ardoises fibro, bac acier, couverture en zinc. Tout type de toiture.</p>
+        </div>
+      </div>
+      <div class="svc-card rv rv-d1">
+        <div class="svc-card-img"><img src="https://images.unsplash.com/photo-1590496793929-36417d3117de?w=600&q=80" alt="R&eacute;paration de toiture"></div>
+        <div class="svc-body">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+          <h3>R&eacute;paration &amp; Recherche de fuites</h3>
+          <p>Intervention rapide pour diagnostiquer et r&eacute;parer les fuites. Des centaines de r&eacute;parations chaque ann&eacute;e.</p>
+        </div>
+      </div>
+      <div class="svc-card rv rv-d2">
+        <div class="svc-card-img"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="Charpente bois"></div>
+        <div class="svc-body">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 6V2"/><path d="M7 6V4"/><path d="M17 6V4"/></svg></div>
+          <h3>Charpente &amp; Ossature Bois</h3>
+          <p>Charpente traditionnelle et ossature bois pour constructions neuves et r&eacute;novations compl&egrave;tes.</p>
+        </div>
+      </div>
+      <div class="svc-card rv rv-d3">
+        <div class="svc-card-img"><img src="https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?w=600&q=80" alt="Isolation thermique"></div>
+        <div class="svc-body">
+          <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M2 12h20"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <h3>Isolation de toiture</h3>
+          <p>Tous types d&rsquo;isolation pour am&eacute;liorer votre confort thermique. Mod&egrave;les visibles sur place.</p>
+        </div>
+      </div>
+    </div>
+    <div class="svc-extra rv">
+      <span class="svc-pill">Velux &amp; Stores</span>
+      <span class="svc-pill">Bardage</span>
+      <span class="svc-pill">Abri de jardin sur mesure</span>
+      <span class="svc-pill">Carport</span>
+      <span class="svc-pill">Ramonage</span>
+      <span class="svc-pill">Zinguerie</span>
+      <span class="svc-pill">Volet solaire</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust" id="confiance">
+  <div class="w">
+    <div class="sec-head sec-head--c rv">
+      <div class="sec-tag">Pourquoi nous choisir</div>
+      <h2 class="sec-h">Des <b>garanties</b> qui font la diff&eacute;rence</h2>
+      <p class="sec-p">Votre confiance est notre priorit&eacute;. Chaque chantier b&eacute;n&eacute;ficie de notre engagement qualit&eacute;.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card rv">
+        <div class="trust-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Garantie d&eacute;cennale</h3>
+        <p>Tous nos travaux sont couverts par une assurance d&eacute;cennale pour votre tranquillit&eacute;.</p>
+      </div>
+      <div class="trust-card rv rv-d1">
+        <div class="trust-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3>Devis gratuit</h3>
+        <p>Rendez-vous pour un devis gratuit et d&eacute;taill&eacute;, sans aucun engagement de votre part.</p>
+      </div>
+      <div class="trust-card rv rv-d2">
+        <div class="trust-card-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+        </div>
+        <h3>+20 ans d&rsquo;exp&eacute;rience</h3>
+        <p>Un savoir-faire reconnu et une expertise confirm&eacute;e depuis plus de deux d&eacute;cennies.</p>
+      </div>
+      <div class="trust-card rv rv-d3">
+        <div class="trust-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3>Artisan qualifi&eacute;</h3>
+        <p>Laisn&eacute; Thomas vous accompagne personnellement du devis &agrave; la livraison.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REALISATIONS -->
+<section class="sec" id="realisations">
+  <div class="w">
+    <div class="sec-head rv">
+      <div class="sec-tag">Nos r&eacute;alisations</div>
+      <h2 class="sec-h">Des projets qui parlent <b>d&rsquo;eux-m&ecirc;mes</b></h2>
+      <p class="sec-p">D&eacute;couvrez nos r&eacute;alisations r&eacute;centes en couverture, charpente et isolation dans l&rsquo;Eure.</p>
+    </div>
+    <div class="gal-grid rv">
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?w=900&q=85" alt="R&eacute;novation toiture ardoise">
+        <div class="gal-cap"><h3>R&eacute;novation compl&egrave;te en ardoise</h3><p>Couverture et charpente &mdash; Rugles (27)</p></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1590496793929-36417d3117de?w=600&q=85" alt="Pose de tuiles">
+        <div class="gal-cap"><h3>Toiture neuve avec isolation</h3><p>Construction neuve &mdash; Eure (27)</p></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=85" alt="Charpente traditionnelle">
+        <div class="gal-cap"><h3>Charpente traditionnelle</h3><p>Ossature bois &mdash; Eure (27)</p></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1635424710928-0544e8512eae?w=900&q=85" alt="Couvreur professionnel">
+        <div class="gal-cap"><h3>Bardage bois et zinguerie</h3><p>R&eacute;novation compl&egrave;te &mdash; Eure (27)</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<section class="sec ph-bg" id="photos">
+  <div class="w">
+    <div class="sec-head sec-head--c rv">
+      <div class="sec-tag">Photos de chantiers</div>
+      <h2 class="sec-h">Notre <b>savoir-faire</b> en action</h2>
+      <p class="sec-p">Suivez nos chantiers et d&eacute;couvrez la qualit&eacute; de notre travail au quotidien.</p>
+    </div>
+    <div class="ph-grid rv">
+      <div class="phi">
+        <img src="https://images.unsplash.com/photo-1635424710928-0544e8512eae?w=800&q=85" alt="Couvreur sur le toit">
+        <span class="phi-label">Couverture</span>
+      </div>
+      <div class="phi">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500&q=80" alt="Charpente bois">
+        <span class="phi-label">Charpente</span>
+      </div>
+      <div class="phi">
+        <img src="https://images.unsplash.com/photo-1590496793929-36417d3117de?w=500&q=80" alt="Pose tuiles">
+        <span class="phi-label">Tuiles</span>
+      </div>
+      <div class="phi">
+        <img src="https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?w=500&q=80" alt="Isolation">
+        <span class="phi-label">Isolation</span>
+      </div>
+      <div class="phi">
+        <img src="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?w=500&q=80" alt="Ardoises">
+        <span class="phi-label">Ardoises</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="w rv">
+    <h2>Votre projet de toiture <b>commence ici</b></h2>
+    <p>Contactez-nous pour un devis gratuit et sans engagement. Rendez-vous possible sur place.</p>
+    <a href="#devis" class="btn btn-light">Demander un devis gratuit</a>
+  </div>
+</section>
+
+<!-- DEVIS + CONTACT -->
+<section class="sec" id="devis">
+  <div class="w">
+    <div class="contact-layout">
+      <div class="contact-info rv" id="contact">
+        <div class="sec-head">
+          <div class="sec-tag">Contact</div>
+          <h2 class="sec-h">Parlons de votre <b>projet</b></h2>
+          <p class="sec-p">Contactez-nous par t&eacute;l&eacute;phone ou par mail pour convenir d&rsquo;un rendez-vous.</p>
+        </div>
+        <h3>Coordonn&eacute;es</h3>
+        <div class="c-line">
+          <div class="c-line-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <p>Z.A du Hanoy<br>27250 Rugles, France</p>
+        </div>
+        <div class="c-line">
+          <div class="c-line-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <p><a href="tel:0640669015">06 40 66 90 15</a></p>
+        </div>
+        <div class="c-line">
+          <div class="c-line-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <p><a href="mailto:Couvr.eure27250@gmail.com">Couvr.eure27250@gmail.com</a></p>
+        </div>
+        <div class="c-line">
+          <div class="c-line-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div>
+          <p>Lun &ndash; Ven : 7h30 &ndash; 17h30<br><em>Accueil clients sur place</em></p>
+        </div>
+      </div>
+      <div class="form-box rv rv-d1">
+        <h3>Demander un devis gratuit</h3>
+        <p>Remplissez le formulaire, nous vous recontactons sous 24h.</p>
+        <form onsubmit="hs(event)">
+          <div class="f-row">
+            <div class="f-group">
+              <label for="fn">Nom complet *</label>
+              <input type="text" id="fn" placeholder="Votre nom" required>
+            </div>
+            <div class="f-group">
+              <label for="ft">T&eacute;l&eacute;phone *</label>
+              <input type="tel" id="ft" placeholder="06 XX XX XX XX" required>
+            </div>
+          </div>
+          <div class="f-group">
+            <label for="fe">Adresse e-mail</label>
+            <input type="email" id="fe" placeholder="votre@email.com">
+          </div>
+          <div class="f-group">
+            <label for="fs">Type de travaux</label>
+            <select id="fs">
+              <option value="">S&eacute;lectionnez un service</option>
+              <option>Couverture / R&eacute;novation</option>
+              <option>R&eacute;paration de fuite</option>
+              <option>Charpente / Ossature Bois</option>
+              <option>Isolation</option>
+              <option>Velux / Stores</option>
+              <option>Bardage</option>
+              <option>Abri de jardin sur mesure</option>
+              <option>Ramonage</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label for="fm">Votre projet</label>
+            <textarea id="fm" rows="4" placeholder="D&eacute;crivez bri&egrave;vement votre projet..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-accent">Envoyer ma demande</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="w">
+    <div class="foot-inner">
+      <p>&copy; 2025 Couvr.eure 27 &mdash; Laisn&eacute; Thomas, Artisan Couvreur &middot; Z.A du Hanoy, 27250 Rugles</p>
+      <ul class="foot-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#realisations">R&eacute;alisations</a></li>
+        <li><a href="#devis">Devis</a></li>
+        <li><a href="tel:0640669015">06 40 66 90 15</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>60)});
+
+  document.getElementById('burger').addEventListener('click',function(){
+    document.getElementById('nm').classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-menu a').forEach(function(a){
+    a.addEventListener('click',function(){document.getElementById('nm').classList.remove('open')});
+  });
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}});
+  },{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+
+function hs(e){
+  e.preventDefault();
+  var b=e.target.querySelector('button');
+  var orig=b.innerHTML;
+  b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20,6 9,17 4,12"/></svg> Demande envoyée !';
+  b.style.background='#3A7D44';b.disabled=true;
+  setTimeout(function(){b.innerHTML=orig;b.style.background='';b.disabled=false;e.target.reset()},3000);
+}
+</script>
